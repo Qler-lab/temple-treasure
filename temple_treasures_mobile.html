@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#10251d">
+<title>Temple Treasures — Jungle Match</title>
+<style>
+:root{--gold:#ffd477;--gold-dark:#95601f;--leaf:#a7d99c;--panel:#173629}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff4d5;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -15%,#78914d 0,#294d36 38%,#0b1915 100%);padding:14px;display:flex;justify-content:center}
+.app{width:min(760px,100%);margin:auto}.top{text-align:center;margin:8px 0 16px}.eyebrow{font-size:.7rem;letter-spacing:.28em;color:#d6c28d}.logo{font:900 clamp(2.1rem,9vw,4.6rem)/.98 Georgia,serif;color:var(--gold);text-shadow:0 3px #70421b,0 7px 18px #000; margin:8px 0}.tag{margin:8px 0;color:#dce7c9}
+.frame{position:relative;overflow:hidden;border:2px solid #c48b3b;border-radius:24px;padding:clamp(13px,3vw,24px);background:linear-gradient(145deg,#2d563dF2,#12281fF5);box-shadow:0 18px 50px #0009,inset 0 0 0 5px #f5d07b12}.frame:after{content:"";position:absolute;inset:8px;border:1px solid #f1cb7650;border-radius:16px;pointer-events:none}
+.screen{position:relative;z-index:1}.hidden{display:none!important}
+.hero{font-size:clamp(4rem,18vw,7rem);text-align:center;filter:drop-shadow(0 8px 8px #0008);margin:8px 0}
+h2{text-align:center;color:var(--gold);font: bold 1.65rem Georgia,serif;margin:8px 0}
+.copy{text-align:center;color:#dce4c9;line-height:1.55;max-width:520px;margin:8px auto 18px}
+.btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px 0}
+button{font:800 1rem system-ui;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;touch-action:manipulation;color:#2b2111;background:linear-gradient(#ffe9ad,#d69a3b);box-shadow:0 4px 0 #80501d}
+button.alt{color:#f9e9bd;background:linear-gradient(#426c4d,#274a35);border:1px solid #a3c58c;box-shadow:0 4px 0 #142c20}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #80501d}
+.stats{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:0 0 13px}.stat{min-width:92px;text-align:center;background:#0d1d17b8;border:1px solid #c18b4780;border-radius:12px;padding:7px 13px}.stat small{display:block;color:#c9bd99;font-size:.7rem}.stat b{color:var(--gold);font-size:1.2rem;font-variant-numeric:tabular-nums}
+.help{text-align:center;color:#e2dfc7;font-size:.88rem;margin:0 auto 13px;max-width:560px}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-width:540px;margin:auto}
+.cell{width:100%;aspect-ratio:1;border-radius:13px;border:2px solid #b77d36;background:linear-gradient(145deg,#f8df9c,#a66a2c);box-shadow:inset 0 2px 8px #fff9,inset 0 -7px 12px #613a1c88,0 4px 0 #58391e;display:grid;place-items:center;font-size:clamp(1.7rem,8vw,3rem);padding:0;transition:transform .12s,filter .12s;user-select:none}
+.cell.selected{outline:4px solid #a9e9a3;outline-offset:1px;transform:scale(.92)}.cell.pop{animation:pop .28s ease}
+@keyframes pop{50%{transform:scale(1.2);filter:brightness(1.6)}}
+#message{min-height:28px;text-align:center;color:#ffdc8a;font-weight:750;margin:12px 0 0}
+.footer{text-align:center;color:#a7b69c;font-size:.73rem;margin:15px 0 4px}
+.pill{display:inline-block;border:1px solid #d4b46d88;border-radius:99px;padding:5px 10px;color:#f0d69b;font-size:.75rem;margin:4px}
+@media(max-width:420px){body{padding:8px}.board{gap:5px}.cell{border-radius:9px}.frame{border-radius:18px;padding:12px}}
+</style></head>
+<body><main class="app">
+<header class="top"><div class="eyebrow">THE LOST CITY • MATCH-3 ADVENTURE</div><div class="logo">TEMPLE<br>TREASURES</div><p class="tag">ปริศนาสมบัติแห่งวิหารโบราณ</p></header>
+<section class="frame">
+<div id="home" class="screen">
+<div class="hero">🏛️💎🌿</div><h2>ยินดีต้อนรับสู่วิหารที่สาบสูญ</h2>
+<p class="copy">ออกสำรวจป่าลึกลับ จับคู่อัญมณีและวัตถุโบราณเพื่อสะสมคะแนน ปลดล็อกประตูวิหารก่อนหมดเวลา!</p>
+<div style="text-align:center"><span class="pill">กระดาน 5 × 5</span><span class="pill">เวลา 60 วินาที</span><span class="pill">เล่นฟรี</span></div>
+<div class="btns"><button id="play">เริ่มผจญภัย</button><button class="alt" id="soundHome">🔊 เสียง: เปิด</button></div>
+</div>
+<div id="game" class="screen hidden">
+<div class="stats"><div class="stat"><small>คะแนน</small><b id="score">0</b></div><div class="stat"><small>เป้าหมาย</small><b>500</b></div><div class="stat"><small>เวลา</small><b id="time">60</b></div></div>
+<p class="help">แตะอัญมณี 2 ช่องที่ติดกันเพื่อสลับตำแหน่ง จับคู่ชนิดเดียวกันอย่างน้อย 3 ชิ้นในแนวตั้งหรือแนวนอน</p>
+<div class="board" id="board" aria-label="กระดานจับคู่"></div>
+<div id="message" aria-live="polite">จับคู่ให้ได้ 500 คะแนน!</div>
+<div class="btns"><button id="restart">เริ่มใหม่</button><button class="alt" id="hint">คำใบ้</button><button class="alt" id="soundGame">🔊</button><button class="alt" id="menu">เมนู</button></div>
+</div>
+</section>
+<p class="footer">เกมปริศนาเพื่อความสนุกเท่านั้น • ไม่มีการเดิมพัน เงินฝาก หรือรางวัลเงินจริง</p>
+</main>
+<script>
+(()=>{
+const icons=["💎","🪙","🗿","🔶","🪬","🌿"],N=5;
+let a=[],pick=-1,score=0,seconds=60,locked=true,tick=null,sound=true,ac=null;
+const $=id=>document.getElementById(id),board=$("board");
+function tone(freq=520,dur=.08){if(!sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();let o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=freq;g.gain.setValueAtTime(.07,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+dur);o.start();o.stop(ac.currentTime+dur)}catch(e){}}
+function rand(){return Math.floor(Math.random()*icons.length)}
+function matches(){let s=new Set();for(let r=0;r<N;r++)for(let c=0;c<N;c++){let v=a[r*N+c],run=[r*N+c];for(let x=c+1;x<N&&a[r*N+x]===v;x++)run.push(r*N+x);if(run.length>=3)run.forEach(i=>s.add(i));run=[r*N+c];for(let y=r+1;y<N&&a[y*N+c]===v;y++)run.push(y*N+c);if(run.length>=3)run.forEach(i=>s.add(i))}return [...s]}
+function init(){do{a=Array.from({length:25},rand)}while(matches().length)}
+function draw(){board.innerHTML="";a.forEach((v,i)=>{let b=document.createElement("button");b.className="cell"+(pick===i?" selected":"");b.textContent=icons[v];b.setAttribute("aria-label","ช่อง "+(i+1));b.addEventListener("click",()=>tap(i));board.appendChild(b)})}
+function near(i,j){return Math.abs(Math.floor(i/5)-Math.floor(j/5))+Math.abs(i%5-j%5)===1}
+function tap(i){if(locked)return;if(pick<0){pick=i;draw();return}if(i===pick){pick=-1;draw();return}if(!near(i,pick)){pick=i;draw();return}let p=pick;pick=-1;[a[p],a[i]]=[a[i],a[p]];if(!matches().length){[a[p],a[i]]=[a[i],a[p]];$("message").textContent="ยังไม่เกิดชุดจับคู่ ลองอีกครั้งนะ";tone(180);draw();return}tone(660);draw();clearMatches()}
+function clearMatches(){locked=true;let m=matches();if(!m.length){locked=false;return}score+=m.length*10;$("score").textContent=score;$("message").textContent="✨ เยี่ยมมาก! เก็บสมบัติ "+m.length+" ชิ้น";m.forEach(i=>a[i]=-1);draw();setTimeout(()=>{for(let c=0;c<5;c++){let vals=[];for(let r=4;r>=0;r--)if(a[r*5+c]!==-1)vals.push(a[r*5+c]);for(let r=4;r>=0;r--)a[r*5+c]=vals[4-r]??rand()}draw();if(matches().length)setTimeout(clearMatches,120);else{locked=false;if(score>=500)finish(true)}},230)}
+function finish(win){locked=true;clearInterval(tick);$("message").textContent=win?"🏆 เปิดประตูวิหารสำเร็จ! ภารกิจผ่านแล้ว":"หมดเวลา! ลองผจญภัยอีกครั้งนะ";tone(win?880:160,.2)}
+function start(){clearInterval(tick);score=0;seconds=60;pick=-1;locked=false;$("score").textContent=0;$("time").textContent=60;$("message").textContent="จับคู่ให้ได้ 500 คะแนน!";init();draw();$("home").classList.add("hidden");$("game").classList.remove("hidden");tick=setInterval(()=>{seconds--;$("time").textContent=seconds;if(seconds<=0)finish(score>=500)},1000)}
+function hint(){if(locked)return;for(let i=0;i<25;i++)for(let j=i+1;j<25;j++)if(near(i,j)){[a[i],a[j]]=[a[j],a[i]];let ok=matches().length>0;[a[i],a[j]]=[a[j],a[i]];if(ok){$("message").textContent="คำใบ้: ลองสลับช่อง "+(i+1)+" กับ "+(j+1);tone(740);return}}$("message").textContent="ยังไม่พบคำใบ้ ลองเริ่มเกมใหม่"}
+function toggle(){sound=!sound;let t=sound?"🔊 เสียง: เปิด":"🔇 เสียง: ปิด";$("soundHome").textContent=t;$("soundGame").textContent=sound?"🔊":"🔇";if(sound)tone()}
+$("play").onclick=start;$("restart").onclick=start;$("hint").onclick=hint;$("menu").onclick=()=>{clearInterval(tick);locked=true;$("game").classList.add("hidden");$("home").classList.remove("hidden")};$("soundHome").onclick=toggle;$("soundGame").onclick=toggle;
+})();
+</script></body></html>
